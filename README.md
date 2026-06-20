@@ -9,6 +9,11 @@ A small travel-research project covering nine sparkling-wine producers, twenty-f
 | `winery_map/index.html` | Self-contained interactive Leaflet map. Nine winery pins (round dots, colored by AOC), twenty-five restaurant pins (square fork icons, colored by Michelin tier), and one hotel pin (gold diamond). Layer toggle in the top-right turns each category on or off. |
 | `loire_winery_restaurant_brief.pdf` | Ten-page travel brief: cover and stats, geographic overview, full winery cards (visit hours, tasting prices, flagship cuvées, food pairings), restaurant tables grouped by region, planning notes, and the featured hotel. |
 | `build_pdf.py` | The ReportLab script that regenerates the PDF from scratch. Downloads DM Sans (headings) and Inter (body) from Google Fonts at runtime and embeds them. Letter page size, 0.7" margins. |
+| `wineries.json` | Source list of the nine wineries with coordinates, AOC region, and website. |
+| `restaurants_to_geocode.py` | Helper script that takes the restaurant markdown notes and produces `restaurants_geocoded.json` via Nominatim. |
+| `restaurants_geocoded.json` | Geocoded coordinates for the 25 restaurants used by the map. |
+| `saumur_restaurants.md`, `amboise_restaurants.md`, `vouvray_restaurants.md` | Per-region research notes: Michelin / Gault & Millau / TripAdvisor ratings, addresses, signature dishes, and source URLs. |
+| `winery_restaurants.md` | On-site dining and tasting notes at each winery (rooftop tastings, troglodyte lunches, summer events, etc.). |
 
 ## Wineries covered
 

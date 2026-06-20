@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Fontevraud L'Ermitage",
+    "addr": "Fontevraud Le Restaurant, Fontevraud-l'Abbaye, France",
+    "area": "Saumur area",
+    "rating": "Michelin 1 Star",
+    "lat": 47.1795402,
+    "lon": 0.0524548
+  },
+  {
+    "name": "La Table By Mi-K'L",
+    "addr": "7 Place Dupetit-Thouars, 49400 Saumur, France",
+    "area": "Saumur",
+    "rating": "Michelin Bib Gourmand",
+    "lat": 47.257934,
+    "lon": -0.079121
+  },
+  {
+    "name": "L'Essentiel",
+    "addr": "11 rue Raspail, 49400 Saumur, France",
+    "area": "Saumur",
+    "rating": "Michelin Bib Gourmand",
+    "lat": 47.2576981,
+    "lon": -0.0714946
+  },
+  {
+    "name": "Le Cellier",
+    "addr": "52 rue Saint-Nicolas, 49400 Saumur, France",
+    "area": "Saumur",
+    "rating": "TripAdvisor 4.9",
+    "lat": 47.2610142,
+    "lon": -0.07986
+  },
+  {
+    "name": "Masama",
+    "addr": "5 place de la Bilange, 49400 Saumur, France",
+    "area": "Saumur",
+    "rating": "Michelin Guide",
+    "lat": 47.2605642,
+    "lon": -0.0772793
+  },
+  {
+    "name": "Le Boeuf Noisette",
+    "addr": "29 rue Moli\u00e8re, 49400 Saumur, France",
+    "area": "Saumur",
+    "rating": "Michelin Guide",
+    "lat": 47.2607734,
+    "lon": -0.0768276
+  },
+  {
+    "name": "L'Escargot",
+    "addr": "30 rue du Mar\u00e9chal-Leclerc, 49400 Saumur, France",
+    "area": "Saumur",
+    "rating": "Michelin Guide",
+    "lat": 47.2566102,
+    "lon": -0.0822795
+  },
+  {
+    "name": "L'Alchimiste",
+    "addr": "6 rue de Lorraine, 49400 Saumur, France",
+    "area": "Saumur",
+    "rating": "Gault & Millau",
+    "lat": 47.2604938,
+    "lon": -0.0832007
+  },
+  {
+    "name": "La Table du Ch\u00e2teau Gratien",
+    "addr": "94 route de Montsoreau, 49400 Saumur, France",
+    "area": "Saumur",
+    "rating": "Michelin Guide",
+    "lat": 47.2442161,
+    "lon": -0.0339354
+  },
+  {
+    "name": "Ch\u00e2teau de Pray",
+    "addr": "Rue du C\u00e8dre, 37530 Charg\u00e9, France",
+    "area": "Amboise area",
+    "rating": "Michelin 1 Star",
+    "lat": 47.4250678,
+    "lon": 1.0194816
+  },
+  {
+    "name": "Les Arpents",
+    "addr": "5 rue de Bretonneau, 37400 Amboise",
+    "area": "Amboise",
+    "rating": "Michelin Bib Gourmand",
+    "lat": 47.4121083,
+    "lon": 0.9839862
+  },
+  {
+    "name": "La Planque",
+    "addr": "5 rue Racine, 37400 Amboise, France",
+    "area": "Amboise",
+    "rating": "TripAdvisor 4.9",
+    "lat": 47.4120118,
+    "lon": 0.9881022
+  },
+  {
+    "name": "Restaurant Berthelot",
+    "addr": "26 rue Jules Ferry, 37400 Amboise",
+    "area": "Amboise",
+    "rating": "Gault & Millau",
+    "lat": 47.420283,
+    "lon": 0.981886
+  },
+  {
+    "name": "Restaurant l'\u00celot",
+    "addr": "Amboise, France",
+    "area": "Amboise",
+    "rating": "TripAdvisor 4.7",
+    "lat": 47.4110351,
+    "lon": 0.983698
+  },
+  {
+    "name": "La Fourchette",
+    "addr": "9 rue Malebranche, 37400 Amboise, France",
+    "area": "Amboise",
+    "rating": "TripAdvisor 4.6",
+    "lat": 47.412146,
+    "lon": 0.982381
+  },
+  {
+    "name": "Chez Bruno",
+    "addr": "40 place Michel Debr\u00e9, 37400 Amboise, France",
+    "area": "Amboise",
+    "rating": "Gault & Millau",
+    "lat": 47.412665,
+    "lon": 0.985802
+  },
+  {
+    "name": "La Cave Aux Fou\u00e9es",
+    "addr": "476 quai des Violettes, 37400 Amboise, France",
+    "area": "Amboise",
+    "rating": "TripAdvisor 4.0",
+    "lat": 47.4172614,
+    "lon": 0.9936736
+  },
+  {
+    "name": "L'\u00c9vidence",
+    "addr": "Place des Marronniers, 37250 Montbazon, France",
+    "area": "Montbazon",
+    "rating": "Michelin 1 Star",
+    "lat": 47.2873835,
+    "lon": 0.7131894
+  },
+  {
+    "name": "Les Hautes Roches",
+    "addr": "86 quai de la Loire, 37210 Rochecorbon, France",
+    "area": "Rochecorbon",
+    "rating": "Michelin Guide",
+    "lat": 47.410646,
+    "lon": 0.7744868
+  },
+  {
+    "name": "Les Gueules Noires",
+    "addr": "66 rue de la Vall\u00e9e Coquette, 37210 Vouvray, France",
+    "area": "Vouvray",
+    "rating": "TripAdvisor 4.4",
+    "lat": 47.4209446,
+    "lon": 0.7818477
+  },
+  {
+    "name": "La Roche Le Roy",
+    "addr": "55 route de Saint-Avertin, 37200 Tours, France",
+    "area": "Tours",
+    "rating": "Michelin Plate",
+    "lat": 47.3636222,
+    "lon": 0.7001002
+  },
+  {
+    "name": "Les Bartavelles",
+    "addr": "52 rue Colbert, 37000 Tours, France",
+    "area": "Tours",
+    "rating": "Michelin Guide",
+    "lat": 47.3957706,
+    "lon": 0.6893194
+  },
+  {
+    "name": "Nobuki",
+    "addr": "11 rue de la Pr\u00e9fecture, 37000 Tours, France",
+    "area": "Tours",
+    "rating": "Michelin Guide",
+    "lat": 47.3934298,
+    "lon": 0.6915276
+  },
+  {
+    "name": "Domaine de la Tortini\u00e8re",
+    "addr": "Les Gu\u00e9s de Veign\u00e9, 37250 Veign\u00e9, France",
+    "area": "Veign\u00e9",
+    "rating": "Michelin Guide",
+    "lat": 47.3023913,
+    "lon": 0.7182237
+  },
+  {
+    "name": "La Deuvali\u00e8re",
+    "addr": "18 rue de la Monnaie, 37000 Tours, France",
+    "area": "Tours",
+    "rating": "Michelin Plate",
+    "lat": 47.3942433,
+    "lon": 0.6826346
+  }
+]
