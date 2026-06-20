@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Loire Valley Sparkling Wineries & Restaurants</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #header {
+    background: linear-gradient(135deg, #4a1d3d 0%, #7a2d5d 100%);
+    color: #fff; padding: 14px 22px;
+  }
+  #header h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.3px; }
+  #header p { margin: 4px 0 0; font-size: 13px; opacity: 0.85; }
+  #map { height: calc(100% - 70px); width: 100%; }
+  .legend {
+    background: #fff; padding: 10px 14px; border-radius: 6px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.2); font-size: 12px; line-height: 1.7; max-width: 260px;
+  }
+  .legend h4 { margin: 0 0 4px; font-size: 12px; font-weight: 700; color: #333; text-transform: uppercase; letter-spacing: 0.5px; }
+  .legend hr { border: none; border-top: 1px solid #eee; margin: 8px 0 6px; }
+  .legend .dot {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    border: 2px solid #fff; box-shadow: 0 0 0 1px #999;
+    margin-right: 7px; vertical-align: middle;
+  }
+  .legend .sq {
+    display: inline-block; width: 14px; height: 14px;
+    margin-right: 6px; vertical-align: middle;
+    border: 1.5px solid #fff; box-shadow: 0 0 0 1px #666;
+    border-radius: 2px;
+    text-align: center; line-height: 12px; font-size: 9px; color: #fff; font-weight: 700;
+  }
+  .popup-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #4a1d3d; }
+  .popup-addr { font-size: 12px; color: #555; line-height: 1.4; }
+  .popup-region { font-size: 11px; color: #888; margin-top: 4px; font-style: italic; }
+  .popup-rating { font-size: 11px; color: #b8651b; margin-top: 4px; font-weight: 600; }
+  .winery-label { background: rgba(255,255,255,0.95); border: 1px solid #ccc; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: 600; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .winery-label::before { display: none; }
+  .resto-icon {
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #fff; border-radius: 3px;
+    color: #fff; font-size: 13px; font-weight: 700;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .hotel-icon {
+    width: 22px; height: 22px;
+    background: #b8651b;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    transform: rotate(45deg);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hotel-icon span {
+    transform: rotate(-45deg);
+    color: #fff; font-size: 12px; font-weight: 700;
+  }
+  .legend .diamond {
+    display: inline-block; width: 12px; height: 12px;
+    margin: 0 8px 0 1px; vertical-align: middle;
+    background: #b8651b;
+    border: 1.5px solid #fff; box-shadow: 0 0 0 1px #666;
+    transform: rotate(45deg);
+  }
+</style>
+</head>
+<body>
+<div id="header">
+  <h1>Loire Valley Sparkling Wineries, Restaurants & Hotels</h1>
+  <p>9 sparkling-wine producers, 25 highly-rated restaurants and selected hotels across Saumur, Amboise, Vouvray & Tours</p>
+</div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+const wineries = [
+  { name: "Bouvet-Ladubay",  lat: 47.2662697, lon: -0.1025437, addr: "1 rue de l'Abbaye, Saint-Hilaire-Saint-Florent, 49400 Saumur",  region: "Saumur",  color: "#c0392b", dining: "No public restaurant" },
+  { name: "Ackerman",        lat: 47.2718747, lon: -0.1063965, addr: "19 rue Léopold Palustre, Saint-Hilaire-Saint-Florent, 49400 Saumur", region: "Saumur",  color: "#c0392b", dining: "Group dining + annual Divin Fromage event" },
+  { name: "Langlois-Chateau",lat: 47.2703996, lon: -0.1048679, addr: "3 rue Léopold Palustre, Saint-Hilaire-Saint-Florent, 49400 Saumur",  region: "Saumur",  color: "#c0392b", dining: "Wine-and-cheese workshop" },
+  { name: "Caves Ambacia",   lat: 47.4166898, lon:  0.9937946, addr: "56-58 rue du Rocher des Violettes, 37400 Amboise",                  region: "Amboise", color: "#2c7fb8", dining: "★ Bistrot l'Oppidum (on-site bistro)" },
+  { name: "Domaine Huet",    lat: 47.4138228, lon:  0.8083317, addr: "11 rue de la Croix Buisée, 37210 Vouvray",                          region: "Vouvray", color: "#27884a", dining: "No food offering" },
+  { name: "Caves Cathelineau",lat: 47.4353019, lon: 0.8710326, addr: "24 rue des Violettes, Vallée du Vau, 37210 Chançay",                 region: "Chançay (Vouvray AOC)", color: "#e08e0b", dining: "No food offering" },
+  { name: "Marc Brédif",     lat: 47.4103905, lon: 0.7755607, addr: "87 quai de la Loire, 37210 Rochecorbon",                              region: "Rochecorbon (Vouvray AOC)", color: "#8e44ad", dining: "Cheese/charcuterie with premium tastings; summer evenings" },
+  { name: "Bourillon Dorléans", lat: 47.4182358, lon: 0.7497175, addr: "30 bis rue de Vaufoynard, 37210 Rochecorbon",                       region: "Rochecorbon (Vouvray AOC)", color: "#8e44ad", dining: "Tastings only (26 ha, founded 1921; tuffeau cellars)" },
+  { name: "Domaine Freslier",  lat: 47.4239508, lon: 0.7819779, addr: "92 rue de la Vallée Coquette, 37210 Vouvray",                          region: "Vouvray", color: "#27884a", dining: "Tastings only (family producer, Vallée Coquette)" },
+];
+
+const hotels = [
+  {
+    name: "Château Louise de La Vallière",
+    lat: 47.4834406, lon: 0.8958331,
+    addr: "Château de La Vallière, 37380 Reugny",
+    area: "Reugny — between Tours and Amboise",
+    stars: "5★ · Relais & Châteaux · Michelin Key",
+    details: "20 rooms, 16-ha forest park, spa La Rosée, restaurant L'Amphitryon (chef Jeffrey Pestana), champagne bar Le Saint-Évremond. From €340/night.",
+    url: "https://www.chateaulouise.com/en/"
+  },
+];
+
+const tierColors = {
+  star:  "#d62828",  // Michelin Star — red
+  bib:   "#f4a300",  // Bib Gourmand — amber
+  guide: "#1f6feb",  // Michelin Guide / Plate — blue
+  other: "#6b7280"   // TripAdvisor / G&M only — slate
+};
+const tierLabels = {
+  star:  "Michelin Star",
+  bib:   "Michelin Bib Gourmand",
+  guide: "Michelin Guide / Plate",
+  other: "TripAdvisor / Gault & Millau"
+};
+
+const restaurants = [
+  { name: "Fontevraud L'Ermitage", lat: 47.1795402, lon: 0.0524548, area: "Fontevraud-l'Abbaye (~15 min from Saumur)", rating: "Michelin 1 Star · TripAdvisor 4.6/5 (2,046)", tier: "star" },
+  { name: "La Table By Mi-K'L",    lat: 47.2579340, lon: -0.0791210, area: "Saumur centre", rating: "Michelin Bib Gourmand 2025 · TripAdvisor 5.0/5 (81)", tier: "bib" },
+  { name: "L'Essentiel",           lat: 47.2576981, lon: -0.0714946, area: "Saumur centre", rating: "Michelin Bib Gourmand 2025 · TripAdvisor 4.6/5 (354)", tier: "bib" },
+  { name: "Le Cellier",            lat: 47.2610142, lon: -0.0798600, area: "Saumur centre", rating: "TripAdvisor 4.9/5 (159) · #2 in Saumur", tier: "other" },
+  { name: "Masama",                lat: 47.2605642, lon: -0.0772793, area: "Saumur centre", rating: "Michelin Guide · TripAdvisor 4.7/5 (400)", tier: "guide" },
+  { name: "Le Boeuf Noisette",     lat: 47.2607734, lon: -0.0768276, area: "Saumur centre", rating: "Michelin Guide · TripAdvisor 4.7/5 (454)", tier: "guide" },
+  { name: "L'Escargot",            lat: 47.2566102, lon: -0.0822795, area: "Saumur centre", rating: "Michelin Guide · TripAdvisor 4.6/5 (849)", tier: "guide" },
+  { name: "L'Alchimiste",          lat: 47.2604938, lon: -0.0832007, area: "Saumur centre", rating: "Gault & Millau 12.5/20 · TripAdvisor 4.5/5 (344)", tier: "other" },
+  { name: "La Table du Château Gratien", lat: 47.2442161, lon: -0.0339354, area: "Saumur (Montsoreau road)", rating: "Michelin Guide · TripAdvisor 4.4/5 (160)", tier: "guide" },
+  { name: "Château de Pray",       lat: 47.4250678, lon: 1.0194816, area: "Chargé (~8 min from Amboise)", rating: "Michelin 1 Star 2025 · TripAdvisor 4.5/5 (599)", tier: "star" },
+  { name: "Les Arpents",           lat: 47.4121083, lon: 0.9839862, area: "Amboise centre", rating: "Michelin Bib Gourmand 2025 · G&M 13.5/20 · TA 4.8/5 (1,592)", tier: "bib" },
+  { name: "La Planque",            lat: 47.4120118, lon: 0.9881022, area: "Amboise centre", rating: "TripAdvisor 4.9/5 (406) · #1 in Amboise", tier: "other" },
+  { name: "Restaurant Berthelot",  lat: 47.4202830, lon: 0.9818860, area: "Amboise centre", rating: "Gault & Millau 13.5/20 · TripAdvisor 4.7/5 (975)", tier: "other" },
+  { name: "Restaurant l'Îlot",     lat: 47.4110351, lon: 0.9836980, area: "Amboise centre", rating: "TripAdvisor 4.7/5 (648)", tier: "other" },
+  { name: "La Fourchette",         lat: 47.4121460, lon: 0.9823810, area: "Amboise centre", rating: "TripAdvisor 4.6/5 (395)", tier: "other" },
+  { name: "Chez Bruno",            lat: 47.4126650, lon: 0.9858020, area: "Amboise centre", rating: "Gault & Millau · TripAdvisor 4.4/5 (1,886)", tier: "other" },
+  { name: "La Cave Aux Fouées",    lat: 47.4172614, lon: 0.9936736, area: "Amboise (next to Caves Ambacia)", rating: "TripAdvisor 4.0/5 (348)", tier: "other" },
+  { name: "L'Évidence",            lat: 47.2873835, lon: 0.7131894, area: "Montbazon (~20 min)", rating: "Michelin 1 Star 2025/26 · G&M 14.5/20 · TA 4.5/5 (296)", tier: "star" },
+  { name: "Les Hautes Roches",     lat: 47.4106460, lon: 0.7744868, area: "Rochecorbon (next to Marc Brédif)", rating: "Michelin Guide · TripAdvisor 4.2/5 (445)", tier: "guide" },
+  { name: "Les Gueules Noires",    lat: 47.4209446, lon: 0.7818477, area: "Vouvray (walking from Huet)", rating: "TripAdvisor 4.4/5 (395) · #1 in Vouvray", tier: "other" },
+  { name: "La Roche Le Roy",       lat: 47.3636222, lon: 0.7001002, area: "Tours south (~15 min)", rating: "Michelin Plate · TripAdvisor 4.7/5 (827)", tier: "guide" },
+  { name: "Les Bartavelles",       lat: 47.3957706, lon: 0.6893194, area: "Tours centre (~15 min)", rating: "Michelin Guide · G&M 13/20 · TA 4.8/5 (262)", tier: "guide" },
+  { name: "Nobuki",                lat: 47.3934298, lon: 0.6915276, area: "Tours centre (~15 min)", rating: "Michelin Guide · G&M 13.5/20 · TA 4.7/5 (421)", tier: "guide" },
+  { name: "Domaine de la Tortinière", lat: 47.3023913, lon: 0.7182237, area: "Veigné/Montbazon (~20 min)", rating: "Michelin Guide · TripAdvisor 4.3/5 (266)", tier: "guide" },
+  { name: "La Deuvalière",         lat: 47.3942433, lon: 0.6826346, area: "Tours centre (~15 min)", rating: "Michelin Plate 2024/25", tier: "guide" },
+];
+
+const map = L.map('map');
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+
+// ---- Winery layer (round dots, current style) ----
+const wineryLayer = L.markerClusterGroup({
+  showCoverageOnHover: false,
+  spiderfyOnMaxZoom: true,
+  spiderfyDistanceMultiplier: 2,
+  maxClusterRadius: 35,
+  iconCreateFunction: function(c) {
+    return L.divIcon({
+      html: '<div style="background:#c0392b;color:#fff;border:2px solid #fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,0.3);">' + c.getChildCount() + '</div>',
+      className: '', iconSize: [34, 34]
+    });
+  }
+});
+const bounds = L.latLngBounds();
+wineries.forEach(w => {
+  const m = L.circleMarker([w.lat, w.lon], {
+    radius: 10, fillColor: w.color, color: "#fff", weight: 3, opacity: 1, fillOpacity: 0.95
+  });
+  m.bindPopup(
+    `<div class="popup-title">🍾 ${w.name}</div>
+     <div class="popup-addr">${w.addr}</div>
+     <div class="popup-region">${w.region}</div>
+     <div class="popup-rating">Dining: ${w.dining}</div>`
+  );
+  m.bindTooltip(w.name, { permanent: false, direction: 'top', offset: [0, -10], className: 'winery-label' });
+  wineryLayer.addLayer(m);
+  bounds.extend([w.lat, w.lon]);
+});
+
+// ---- Restaurant layer (square fork-and-knife icons, tier-colored) ----
+const restaurantLayer = L.markerClusterGroup({
+  showCoverageOnHover: false,
+  spiderfyOnMaxZoom: true,
+  spiderfyDistanceMultiplier: 1.8,
+  maxClusterRadius: 30,
+  iconCreateFunction: function(c) {
+    return L.divIcon({
+      html: '<div style="background:#1f6feb;color:#fff;border:2px solid #fff;border-radius:4px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,0.3);">🍴' + c.getChildCount() + '</div>',
+      className: '', iconSize: [40, 32]
+    });
+  }
+});
+restaurants.forEach(r => {
+  const color = tierColors[r.tier];
+  const icon = L.divIcon({
+    html: `<div class="resto-icon" style="background:${color}; width:22px; height:22px;">🍴</div>`,
+    className: '',
+    iconSize: [22, 22],
+    iconAnchor: [11, 11]
+  });
+  const m = L.marker([r.lat, r.lon], { icon });
+  m.bindPopup(
+    `<div class="popup-title">🍴 ${r.name}</div>
+     <div class="popup-addr">${r.area}</div>
+     <div class="popup-rating">${r.rating}</div>`
+  );
+  m.bindTooltip(r.name, { permanent: false, direction: 'top', offset: [0, -10] });
+  restaurantLayer.addLayer(m);
+  bounds.extend([r.lat, r.lon]);
+});
+
+// ---- Hotel layer (diamond-shaped icons) ----
+const hotelLayer = L.layerGroup();
+hotels.forEach(h => {
+  const icon = L.divIcon({
+    html: `<div class="hotel-icon"><span>H</span></div>`,
+    className: '',
+    iconSize: [22, 22],
+    iconAnchor: [11, 11]
+  });
+  const m = L.marker([h.lat, h.lon], { icon });
+  m.bindPopup(
+    `<div class="popup-title">🏰 ${h.name}</div>
+     <div class="popup-addr">${h.addr}</div>
+     <div class="popup-region">${h.area}</div>
+     <div class="popup-rating">${h.stars}</div>
+     <div class="popup-addr" style="margin-top:6px">${h.details}</div>
+     <div style="margin-top:6px"><a href="${h.url}" target="_blank" style="color:#1f6feb;font-size:12px">Visit website →</a></div>`
+  );
+  m.bindTooltip(h.name, { permanent: false, direction: 'top', offset: [0, -10] });
+  hotelLayer.addLayer(m);
+  bounds.extend([h.lat, h.lon]);
+});
+
+map.addLayer(wineryLayer);
+map.addLayer(restaurantLayer);
+map.addLayer(hotelLayer);
+map.fitBounds(bounds, { padding: [70, 70] });
+
+// ---- Layer toggle control ----
+L.control.layers(null, {
+  "🍾 Wineries (9)": wineryLayer,
+  "🍴 Restaurants (25)": restaurantLayer,
+  "🏰 Hotels (1)": hotelLayer
+}, { collapsed: false, position: 'topright' }).addTo(map);
+
+// ---- Legend ----
+const legend = L.control({ position: 'bottomright' });
+legend.onAdd = function() {
+  const div = L.DomUtil.create('div', 'legend');
+  div.innerHTML =
+    '<h4>🍾 Wineries</h4>' +
+    '<div><span class="dot" style="background:#c0392b"></span>Saumur (3)</div>' +
+    '<div><span class="dot" style="background:#2c7fb8"></span>Amboise (1)</div>' +
+    '<div><span class="dot" style="background:#27884a"></span>Vouvray (2)</div>' +
+    '<div><span class="dot" style="background:#e08e0b"></span>Chançay (1)</div>' +
+    '<div><span class="dot" style="background:#8e44ad"></span>Rochecorbon (2)</div>' +
+    '<hr>' +
+    '<h4>🍴 Restaurants</h4>' +
+    '<div><span class="sq" style="background:#d62828">★</span>Michelin Star (4)</div>' +
+    '<div><span class="sq" style="background:#f4a300">B</span>Bib Gourmand (3)</div>' +
+    '<div><span class="sq" style="background:#1f6feb">G</span>Michelin Guide/Plate (10)</div>' +
+    '<div><span class="sq" style="background:#6b7280">·</span>TripAdvisor / G&M (8)</div>' +
+    '<hr>' +
+    '<h4>🏰 Hotels</h4>' +
+    '<div><span class="diamond"></span>5★ Château (1)</div>';
+  return div;
+};
+legend.addTo(map);
+</script>
+</body>
+</html>
